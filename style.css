@@ -1,0 +1,116 @@
+/* 1. Design tokens: your color palette in one place */
+:root {
+  --bg: #15120f;
+  --text: #f2ebe3;
+  --muted: #b8aca0;
+  --accent: #f5a524;
+}
+
+/* 2. Base rules for the whole page */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
+  scroll-snap-type: y proximity;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+/* 3. The centered reading column */
+header, main, footer {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* 4. Sticky navigation */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.25rem 0;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* 5. Sections: each one feels like its own screen */
+section {
+  min-height: 80vh;
+  padding: 2.5rem 0 1rem;
+  scroll-snap-align: start;
+}
+
+/* 6. Text styles */
+h1 {
+  font-size: 2.5rem;
+  margin: 0 0 0.5rem;
+}
+
+h2 {
+  color: var(--accent);
+}
+
+blockquote {
+  margin: 1.5rem 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* 7. Images */
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* 8. The hero (top section): text on the left, photo on the right */
+#home {
+  min-height: auto;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+#home img {
+  width: 200px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* 9. Phones: photo goes above the text */
+@media (max-width: 600px) {
+  #home {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+}
