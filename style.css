@@ -25,6 +25,12 @@ body {
   line-height: 1.6;
 }
 
+/* NEW: highlighted text uses your accent color */
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
 /* 3. The centered reading column */
 header, main, footer {
   max-width: 720px;
@@ -54,6 +60,32 @@ a {
 
 a:hover {
   text-decoration: underline;
+}
+
+/* NEW: menu links get a sliding underline instead of the default one */
+nav a {
+  position: relative;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+nav a:hover {
+  text-decoration: none;
+}
+
+nav a:hover::after {
+  transform: scaleX(1);
 }
 
 /* 5. Sections: each one feels like its own screen */
@@ -105,12 +137,46 @@ img {
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 50%;
+  /* NEW: amber ring plus a soft glow */
+  box-shadow: 0 0 0 4px var(--accent), 0 8px 30px rgba(245, 165, 36, 0.25);
 }
 
-/* 9. Phones: photo goes above the text */
+/* NEW: 9. Achievements as cards */
+#achievements ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+#achievements li {
+  padding: 0.9rem 1rem;
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+#achievements li:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* 10. Phones: photo goes above the text */
 @media (max-width: 600px) {
   #home {
     flex-direction: column-reverse;
     align-items: flex-start;
+  }
+}
+
+/* NEW: 11. Respect people who turn animations off in their device settings */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
   }
 }
