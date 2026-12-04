@@ -198,3 +198,281 @@ img {
     transform: none;
   }
 }
+/* ===== Achievements gallery ===== */
+
+/* Cancel the whole-section fade, so the pieces can animate one by one */
+#achievements.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+#achievements h2 {
+  display: inline-block;
+  position: relative;
+  margin: 0;
+}
+
+/* Heading underline that draws itself in */
+#achievements h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 3px;
+  background: var(--accent);
+  transform-origin: left;
+  transition: transform 0.8s ease 0.4s;
+}
+
+/* Hidden starting state: only applies once JavaScript has added .reveal */
+#achievements.reveal h2::after {
+  transform: scaleX(0);
+}
+
+#achievements.reveal .a-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition-delay: calc(var(--i, 0) * 120ms);
+}
+
+/* Visible state: each piece arrives a little after the previous one */
+#achievements.reveal.visible .a-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+#achievements.reveal.visible h2::after {
+  transform: scaleX(1);
+}
+
+/* Layout: two columns, the first achievement is a wide feature */
+.a-gallery {
+  counter-reset: ach;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem 2rem;
+  margin-top: 2.5rem;
+}
+
+.a-item {
+  counter-increment: ach;
+  margin: 0;
+  align-self: start;
+}
+
+.a-item:nth-child(even) {
+  margin-top: 2rem;
+}
+
+.a-item:first-child {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+/* The printed photo */
+.a-print {
+  position: relative;
+  background: var(--text);
+  padding: 10px 10px 34px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+  transform: rotate(var(--rot, 0deg));
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* A piece of amber tape */
+.a-print::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 84px;
+  height: 24px;
+  background: rgba(245, 165, 36, 0.55);
+  transform: translateX(-50%) rotate(-4deg);
+}
+
+.a-print:hover,
+.a-print:focus-within {
+  transform: rotate(0deg) translateY(-8px) scale(1.03);
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.55);
+}
+
+.a-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.a-open:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.a-open img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 2px;
+  transition: transform 0.5s ease;
+}
+
+.a-print:hover .a-open img {
+  transform: scale(1.06);
+}
+
+/* Captions */
+.a-item figcaption {
+  padding-top: 1rem;
+}
+
+.a-item:first-child figcaption {
+  padding-top: 0;
+}
+
+.a-item figcaption::before {
+  content: "0" counter(ach);
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--accent);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+}
+
+.a-item h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.a-item:first-child h3 {
+  font-size: 1.5rem;
+}
+
+.a-item figcaption p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+}
+
+/* Lightbox */
+html:has(#lightbox[open]) {
+  overflow: hidden;
+}
+
+#lightbox {
+  padding: 0;
+  max-width: min(92vw, 900px);
+  max-height: 92vh;
+  overflow: auto;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid rgba(245, 165, 36, 0.45);
+  border-radius: 12px;
+}
+
+#lightbox::backdrop {
+  background: rgba(10, 8, 6, 0.88);
+  backdrop-filter: blur(4px);
+}
+
+#lightbox[open] {
+  animation: lb-in 0.3s ease;
+}
+
+@keyframes lb-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lb-inner {
+  position: relative;
+  padding: 12px 12px 16px;
+}
+
+#lightbox img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 74vh;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+
+#lightbox p {
+  margin: 0.9rem 0.5rem 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.lb-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Phones: one column, calmer tilt, no stagger */
+@media (max-width: 600px) {
+  .a-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .a-item:first-child {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .a-item:first-child figcaption {
+    padding-top: 1rem;
+  }
+
+  .a-item:nth-child(even) {
+    margin-top: 0;
+  }
+
+  .a-print {
+    transform: rotate(calc(var(--rot, 0deg) * 0.6));
+  }
+}
+
+/* Reduced motion: show everything straight away */
+@media (prefers-reduced-motion: reduce) {
+  #achievements.reveal .a-reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  #achievements.reveal h2::after {
+    transform: scaleX(1);
+  }
+
+  #lightbox[open] {
+    animation: none;
+  }
+}

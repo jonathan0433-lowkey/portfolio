@@ -63,15 +63,74 @@
       <h3>I love listening to</h3>
       <p>Nepathya, Sajjan Raj Vaidya, and Dominic Fike on repeat.</p>
     </section>
+<section id="achievements">
+  <h2 class="a-reveal" style="--i:0">Achievements</h2>
 
-    <section id="achievements">
-      <h2>Achievements</h2>
-      <ul>
-        <li>Best Musician Award (David Bambach Award), GBS, 2079 BS and 2081 BS</li>
-        <li>Public Choice Award, Pokhara Interschool Band Competition, 2081 BS</li>
-        <li>President, school Music Club, 2081 to 2082 BS</li>
-        <li>Member, school basketball team, throughout high school</li>
-        <li>Participant, Nepal Cadet Corps junior army training (4 months), 2078 BS</li>
+  <div class="a-gallery">
+
+    <figure class="a-item a-reveal" style="--i:1">
+      <div class="a-print" style="--rot:-2deg">
+        <button class="a-open" type="button" aria-label="View larger photo: Best Musician Award">
+          <img src="images/best-musician.jpg" alt="Photo from the Best Musician Award" loading="lazy">
+        </button>
+      </div>
+      <figcaption>
+        <h3>Best Musician Award (David Bobach Award)</h3>
+        <p>GBS, 2079 BS and 2081 BS</p>
+      </figcaption>
+    </figure>
+
+    <figure class="a-item a-reveal" style="--i:2">
+      <div class="a-print" style="--rot:3deg">
+        <button class="a-open" type="button" aria-label="View larger photo: Public Choice Award">
+          <img src="images/public-choice.jpg" alt="Photo from the Pokhara Interschool Band Competition" loading="lazy">
+        </button>
+      </div>
+      <figcaption>
+        <h3>Public Choice Award</h3>
+        <p>Pokhara Interschool Band Competition, 2081 BS</p>
+      </figcaption>
+    </figure>
+
+    <figure class="a-item a-reveal" style="--i:3">
+      <div class="a-print" style="--rot:-3deg">
+        <button class="a-open" type="button" aria-label="View larger photo: Music Club president">
+          <img src="images/music-club.jpg" alt="Photo from the school Music Club" loading="lazy">
+        </button>
+      </div>
+      <figcaption>
+        <h3>President, school Music Club</h3>
+        <p>2081 to 2082 BS</p>
+      </figcaption>
+    </figure>
+
+    <figure class="a-item a-reveal" style="--i:4">
+      <div class="a-print" style="--rot:2deg">
+        <button class="a-open" type="button" aria-label="View larger photo: school basketball team">
+          <img src="images/basketball.jpg" alt="Photo from the school basketball team" loading="lazy">
+        </button>
+      </div>
+      <figcaption>
+        <h3>Member, school basketball team</h3>
+        <p>throughout high school</p>
+      </figcaption>
+    </figure>
+
+    <figure class="a-item a-reveal" style="--i:5">
+      <div class="a-print" style="--rot:-2.5deg">
+        <button class="a-open" type="button" aria-label="View larger photo: Nepal Cadet Corps training">
+          <img src="images/cadet-corps.jpg" alt="Photo from the Nepal Cadet Corps training" loading="lazy">
+        </button>
+      </div>
+      <figcaption>
+        <h3>Participant, Nepal Cadet Corps junior army training (4 months)</h3>
+        <p>2078 BS</p>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+    
       </ul>
     </section>
 
@@ -113,6 +172,15 @@
   <footer>
     <p>&copy; 2026 Jonathan Raj Giri</p>
   </footer>
+  <dialog id="lightbox" aria-label="Photo viewer">
+  <div class="lb-inner">
+    <button class="lb-close" type="button" aria-label="Close photo">&times;</button>
+    <img id="lightbox-img" src="" alt="">
+    <p id="lightbox-caption"></p>
+  </div>
+</dialog>
+
+<script src="script.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
