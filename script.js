@@ -15,7 +15,7 @@ sections.forEach((section) => {
   observer.observe(section);
 });
 
-/* 2. Lightbox: click a photo to see a larger version */
+/* 2. Lightbox: click an achievement photo to see a larger version */
 const lightbox = document.getElementById("lightbox");
 
 if (lightbox) {
@@ -41,10 +41,64 @@ if (lightbox) {
     lightbox.close();
   });
 
-  /* Clicking the dark backdrop closes it too */
   lightbox.addEventListener("click", (event) => {
     if (event.target === lightbox) {
       lightbox.close();
     }
   });
+}
+
+/* 3. Motion settings */
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canHover = window.matchMedia("(hover: hover)").matches;
+const isDesktop = window.matchMedia("(min-width: 781px)").matches;
+
+/* 4. Parallax: elements with data-parallax drift at a fraction of the scroll speed */
+const parallaxItems = document.querySelectorAll("[data-parallax]");
+
+if (!reduceMotion && isDesktop && parallaxItems.length > 0) {
+  let waiting = false;
+
+  const update = () => {
+    parallaxItems.forEach((item) => {
+      const speed = parseFloat(item.dataset.parallax) || 0;
+      item.style.setProperty("--parallax", (window.scrollY * speed).toFixed(1) + "px");
+    });
+    waiting = false;
+  };
+
+  window.addEventListener("scroll", () => {
+    if (!waiting) {
+      requestAnimationFrame(update);
+      waiting = true;
+    }
+  }, { passive: true });
+
+  update();
+}
+
+/* 5. Pointer light: a soft spotlight follows the mouse */
+
+if (!reduceMotion && canHover) {
+  let ticking = false;
+
+  window.addEventListener("pointermove", (event) => {
+    if (ticking) return;
+
+    ticking = true;
+
+    requestAnimationFrame(() => {
+      document.documentElement.style.setProperty(
+        "--mx",
+        `${event.clientX}px`
+      );
+
+      document.documentElement.style.setProperty(
+        "--my",
+        `${event.clientY}px`
+      );
+
+      ticking = false;
+    });
+  }, { passive: true });
 }
