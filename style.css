@@ -44,6 +44,7 @@
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --stagger: 90ms;
+  --header-h: 4.5rem;
 }
 
 /* Registered properties let the pointer light glide instead of jumping */
@@ -68,7 +69,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
+  scroll-padding-top: var(--header-h);
   scroll-snap-type: y proximity;
 }
 
@@ -218,11 +219,10 @@ nav a:hover {
    5. SECTIONS AND TEXT
    ========================================================== */
 section {
-  min-height: 80vh;
-  padding: 2.5rem 0 1rem;
+  min-height: calc(100svh - var(--header-h));
+  padding: 2.5rem 0 2rem;
   scroll-snap-align: start;
 }
-
 /* A thin editorial rule between sections */
 section + section {
   border-top: 1px solid var(--line);
@@ -333,13 +333,12 @@ img {
    ========================================================== */
 #home {
   position: relative;
-  min-height: calc(100vh - 4.5rem);
-  min-height: calc(100svh - 4.5rem);
+  min-height: calc(100svh - var(--header-h));
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-template-rows: auto 1fr auto;
   column-gap: clamp(0.75rem, 2vw, 2rem);
-  padding: 1.5rem 0 clamp(4rem, 10vh, 7rem);
+  padding: 1.25rem 0 clamp(2rem, 6vh, 4rem);
   overflow-x: clip;
 }
 
@@ -398,9 +397,9 @@ img {
 
 /* The name: enormous, in two lines. Each line rises from behind a mask. */
 #home h1 {
-  margin: 1.5rem 0 1.75rem;
+  margin: 1rem 0 1rem;
   font-weight: 700;
-  font-size: clamp(3.4rem, 15.5vw, 11rem);
+  font-size: clamp(3rem, min(7vw, 14vh), 7rem);
   line-height: 0.88;
   letter-spacing: -0.045em;
   color: var(--white);
@@ -435,7 +434,7 @@ img {
 }
 
 .tagline {
-  margin: 0 0 2rem;
+  margin: 0 0 1.25rem;
   max-width: 32ch;
   font-size: var(--step-1);
   line-height: 1.5;
@@ -447,7 +446,7 @@ img {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.9rem;
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.5rem;
 }
 
 .socials {
@@ -495,7 +494,7 @@ img {
   z-index: 1;
   align-self: center;
   justify-self: end;
-  width: min(100%, 460px);
+  width: min(100%, 460px, 46vh);
   translate: 0 var(--parallax, 0px);
 }
 
@@ -949,10 +948,37 @@ html:has(#lightbox[open]) {
     display: none;
   }
 
-  nav a {
-    flex: none;
-    white-space: nowrap;
-  }
+nav a {
+  position: relative;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  font-family: var(--font-label);
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  transition: color var(--dur-fast) ease, background var(--dur-fast) ease;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0.8rem;
+  right: 0.8rem;
+  bottom: 0.15rem;
+  height: 2px;
+  background: var(--white);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-out);
+}
+
+nav a.active {
+  color: var(--white);
+}
+
+nav a.active::after {
+  transform: scaleX(1);
+}
 }
 
 @media (max-width: 600px) {
@@ -1022,5 +1048,141 @@ html:has(#lightbox[open]) {
 
   .cover-photo {
     translate: none;
+  }
+}
+/* Active nav link underline */
+header nav a {
+  position: relative;
+}
+
+header nav a::after {
+  content: "";
+  position: absolute;
+  left: 0.8rem;
+  right: 0.8rem;
+  bottom: 0.1rem;
+  height: 2px;
+  background: #f7f7f7;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+header nav a.active {
+  color: #f7f7f7;
+}
+
+header nav a.active::after {
+  transform: scaleX(1);
+}
+
+/* ===== ABOUT: text on the left, one portrait on the right ===== */
+
+.about-intro {
+  display: grid;
+  grid-template-columns: 1fr minmax(240px, 360px);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+  margin-bottom: 1.5rem;
+}
+
+.about-photo {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-2);
+}
+
+/* Placeholder label, shared by the About portrait and the Music collage photos */
+.about-photo::before,
+.music-collage figure::before {
+  content: attr(data-label);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-label);
+  font-size: var(--step--1);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Photos fill their frames and cover the label once they load */
+.about-photo img,
+.music-collage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+/* ===== MUSIC: text on the left, a staggered photo collage on the right ===== */
+
+/* Same two-column idea as About, but the right column is wider for the collage */
+.music-layout {
+  display: grid;
+  grid-template-columns: 1fr minmax(280px, 440px);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+/* The collage itself: two columns of photos side by side */
+.music-collage {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+/* Each column stacks its photos vertically */
+.collage-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Pushing the second column down creates the staggered look */
+.collage-offset {
+  padding-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+.music-collage figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+
+/* Three different shapes: tall, square, wide */
+.collage-a { aspect-ratio: 3 / 4; }
+.collage-b { aspect-ratio: 1 / 1; }
+.collage-c { aspect-ratio: 4 / 3; }
+
+/* Muted black and white look to match the dark theme */
+.music-collage img {
+  filter: grayscale(1) contrast(1.05) brightness(0.8);
+}
+
+/* ===== PHONES AND SMALL SCREENS ===== */
+
+/* Both sections stack: text first, photos after, each kept to a sensible size */
+@media (max-width: 780px) {
+  .about-intro,
+  .music-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .about-photo {
+    max-width: 320px;
+  }
+
+  .music-collage {
+    max-width: 440px;
   }
 }

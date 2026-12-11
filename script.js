@@ -102,3 +102,30 @@ if (!reduceMotion && canHover) {
     });
   }, { passive: true });
 }
+/* 6. Active nav link: underline follows the section you're in */
+const navLinks = document.querySelectorAll("nav a");
+const navSections = document.querySelectorAll("main section[id]");
+
+function updateActiveLink() {
+  const line = window.innerHeight * 0.35;
+  let current = navSections[0].id;
+
+  navSections.forEach((section) => {
+    if (section.getBoundingClientRect().top <= line) {
+      current = section.id;
+    }
+  });
+
+  /* at the very bottom of the page, highlight the last section */
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+    current = navSections[navSections.length - 1].id;
+  }
+
+  navLinks.forEach((link) => {
+    link.classList.toggle("active", link.getAttribute("href") === "#" + current);
+  });
+}
+
+window.addEventListener("scroll", updateActiveLink, { passive: true });
+window.addEventListener("resize", updateActiveLink);
+updateActiveLink();
